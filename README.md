@@ -27,6 +27,7 @@ the plugin, not both, to avoid duplicate skills.
 | [company-profile](skills/company-profile/SKILL.md)                     | Create a reusable company fact sheet and ready-to-use descriptions, bios, and page copy                                        |
 | [derive-client](skills/derive-client/SKILL.md)                         | Capture browser traffic as HAR, then derive a reusable HTTP/CLI client instead of driving the browser every time              |
 | [dxd-code-review](skills/dxd-code-review/SKILL.md)                     | Run an extremely strict DXD-style maintainability review for abstraction quality, giant files, and spaghetti-condition growth |
+| [hot-path-audit](skills/hot-path-audit/SKILL.md)                     | Scan hot paths for sequential awaits, whole-row reads, redundant URL parsing, per-call regexes, and large-JSON key reads       |
 | [i-have-adhd](skills/i-have-adhd/SKILL.md)                             | Shape responses for ADHD-friendly reading with direct outcomes, bounded actions, and visible state                            |
 | [learn](skills/learn/SKILL.md)                                         | Learn from Codex and OpenCode sessions to propose evidence-backed skill and instruction improvements                          |
 | [legal-compliance-checker](skills/legal-compliance-checker/SKILL.md) | Audit six app compliance risks with US-first scope and targeted international coverage |
