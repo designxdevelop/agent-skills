@@ -8,14 +8,15 @@ Read this before launching a reviewer. Use only the ids below or an id a live ca
 | --- | --- | --- | --- |
 | Opus 5.5 | `claude-opus-5-5` | `--effort medium` | `claude` |
 | GPT-6.1 Sol | `gpt-6.1-sol` | `-c model_reasoning_effort="medium"` | `codex` |
-| Gemini 4 Carbon | `gemini-4-carbon-medium` (Cursor) / `google/gemini-4-carbon` (OpenCode) | effort is in the Cursor id | `agent` |
+| Gemini 4 Carbon | `google/gemini-4-carbon#medium` (OpenCode, default) / `gemini-4-carbon-medium` (Cursor, fallback) | effort is in the id | `opencode`, else `agent` |
 
 Claude Code subagents stay on Claude and Codex subagents stay on OpenAI, so each reviewer runs through its own lab's CLI. From Cursor or OpenCode, a native catalog id is fine when that catalog prints it; otherwise use the CLI below.
 
 ## Detect binaries and auth
 
 ```bash
-command -v claude codex agent
+command -v claude codex opencode agent
+opencode models | grep gemini-4-carbon
 claude auth status
 codex login status
 agent status
@@ -28,7 +29,8 @@ agent status
 | `claude` missing / logged out | `curl -fsSL https://claude.ai/install.sh \| bash` / `claude auth login` |
 | `codex` missing / logged out | `curl -fsSL https://chatgpt.com/codex/install.sh \| sh` / `codex login` |
 | `agent` missing / logged out | `curl https://cursor.com/install -fsS \| bash` / `agent login` |
-| Cursor account lacks `gemini-4-carbon-medium` | Quote `agent models`. The reviewer is empty |
+| `opencode` missing or its catalog lacks `google/gemini-4-carbon` | Fall back to Cursor. In OpenCode, `/connect` adds the Google provider |
+| Cursor account also lacks `gemini-4-carbon-medium` | Quote `agent models`. The reviewer is empty |
 
 ## Invocations
 
@@ -49,18 +51,18 @@ codex exec -m gpt-6.1-sol -c model_reasoning_effort="medium" --sandbox read-only
   --output-last-message "$review_out" - < "$review_brief"
 ```
 
-Gemini 4 Carbon:
-
-```bash
-agent -p --mode=ask --model gemini-4-carbon-medium --output-format text --trust \
-  "Read ${review_brief} and perform that adversarial review. Do not edit files. Return findings only."
-```
-
-OpenCode alternative for Gemini, only when `opencode models` prints it:
+Gemini 4 Carbon, default through OpenCode when `opencode models` prints `google/gemini-4-carbon`:
 
 ```bash
 opencode run --model "google/gemini-4-carbon#medium" --file "$review_brief" \
   "Perform the adversarial review in the attached handoff. Do not edit files. Return findings only."
+```
+
+Gemini 4 Carbon fallback through Cursor when OpenCode is missing or lacks the model:
+
+```bash
+agent -p --mode=ask --model gemini-4-carbon-medium --output-format text --trust \
+  "Read ${review_brief} and perform that adversarial review. Do not edit files. Return findings only."
 ```
 
 The `#medium` suffix is the OpenCode variant (`provider/model#variant`).

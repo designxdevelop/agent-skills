@@ -19,7 +19,7 @@ Read [references/harnesses.md](references/harnesses.md) before launching a revie
 | --- | --- | --- |
 | Opus 5.5 | `claude-opus-5-5` | medium |
 | GPT-6.1 Sol | `gpt-6.1-sol` | medium |
-| Gemini 4 Carbon | `gemini-4-carbon` | medium |
+| Gemini 4 Carbon | `google/gemini-4-carbon` (OpenCode; Cursor fallback) | medium |
 
 Every reviewer runs at medium effort. Do not raise or lower it unless the user asks.
 
