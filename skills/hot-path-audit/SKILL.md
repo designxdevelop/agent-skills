@@ -22,6 +22,9 @@ migrations, generated or vendored code, and build output. A repository that repo
 thousands of source files is usually vendored or generated; find the app code with
 `git ls-files` first.
 
+Data-layout redesigns such as flat arrays, struct-of-arrays, and bitsets are out of
+scope; use [data-oriented-design](../data-oriented-design/SKILL.md).
+
 ## The checks and their traps
 
 1. **Sequential independent async calls** → `Promise.all`, `async let`, or a task group.

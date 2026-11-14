@@ -22,16 +22,16 @@ the plugin, not both, to avoid duplicate skills.
 
 | Skill                                                                  | Description                                                                                                                   |
 | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| [adversarial-review](skills/adversarial-review/SKILL.md)               | Send a diff to a different model family for an adversarial bug review, then triage every finding                              |
+| [adversarial-review](skills/adversarial-review/SKILL.md)               | Send a diff to Opus 5.5, GPT-6.1 Sol, and Gemini 4 Carbon for an adversarial bug review, then triage every finding |
 | [ci-verify-setup](skills/ci-verify-setup/SKILL.md)                     | Set up a project-level verification command and matching CI workflow                                                          |
 | [company-profile](skills/company-profile/SKILL.md)                     | Create a reusable company fact sheet and ready-to-use descriptions, bios, and page copy                                        |
+| [data-oriented-design](skills/data-oriented-design/SKILL.md)         | Redesign profiled hot data structures with flat arrays, index handles, struct-of-arrays, bitsets, and no caches |
 | [derive-client](skills/derive-client/SKILL.md)                         | Capture browser traffic as HAR, then derive a reusable HTTP/CLI client instead of driving the browser every time              |
 | [dxd-code-review](skills/dxd-code-review/SKILL.md)                     | Run an extremely strict DXD-style maintainability review for abstraction quality, giant files, and spaghetti-condition growth |
 | [hot-path-audit](skills/hot-path-audit/SKILL.md)                     | Scan hot paths for sequential awaits, whole-row reads, redundant URL parsing, per-call regexes, and large-JSON key reads       |
 | [i-have-adhd](skills/i-have-adhd/SKILL.md)                             | Shape responses for ADHD-friendly reading with direct outcomes, bounded actions, and visible state                            |
 | [learn](skills/learn/SKILL.md)                                         | Learn from Codex and OpenCode sessions to propose evidence-backed skill and instruction improvements                          |
 | [legal-compliance-checker](skills/legal-compliance-checker/SKILL.md) | Audit six app compliance risks with US-first scope and targeted international coverage |
-| [merge-council](skills/merge-council/SKILL.md)                       | Convene Opus 5.5, Grok 4.7, and GPT-6.1 Sol to argue a change before it can merge                                             |
 | [open-pstack](skills/open-pstack/SKILL.md)                           | Apply portable pstack investigation, implementation, and performance workflows; point cross-lab review and PR babysitting elsewhere |
 | [opencode-security-test](skills/opencode-security-test/SKILL.md)     | Run authorized security testing with ranked open-source models in OpenCode, in-session or delegated                        |
 | [paper-design](skills/paper-design/SKILL.md)                           | Create and review native editable Paper designs through the direct Paper MCP                                                  |
