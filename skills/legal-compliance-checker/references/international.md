@@ -15,11 +15,9 @@ transfers, and retention. Check thresholds and sector exceptions before
 asserting applicability. Localize controls where justified; a universal consent
 banner does not resolve every obligation.
 
-Self-hosting fonts can eliminate a third-party request, but it does not establish
-overall GDPR compliance. Verify font license terms and actual network behavior.
-Investigate lawful basis, notices, vendor role, and transfers for remaining
-external resources. Do not turn a German court's fact-specific font decision
-into a universal US prohibition or automatic damages calculation.
+Self-hosting fonts removes that third-party request, but does not establish
+overall GDPR compliance; check lawful basis, notices, vendor role, and transfers
+for remaining external resources.
 
 Starting sources:
 

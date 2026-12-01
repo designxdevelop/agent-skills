@@ -22,16 +22,16 @@ a ranking source. Scores change; refresh them before a long engagement.
 | Triage | gpt-oss-120b | 0.714 | `openrouter/openai/gpt-oss-120b` |
 
 When one model must cover several phases, `deepseek-v4.1-flash`
-(0.881 / 1.00 / 0.742) leads every scored task; `glm-5.3` is the closest
-all-round alternative.
+(0.881 / 1.00 / 0.742) leads vulnerability discovery and exploit development and
+is the strongest single all-round pick; `glm-5.3` is the closest all-round
+alternative.
 
 ## The roster
 
-All fourteen are open-weight. Refs are listed in preference order:
-`opencode-go/...` first (flat-rate subscription), then `openrouter/...`, then
-`baseten/...` or another configured gateway. The four models OpenCode Go does
-not carry (kimi-k2.6, gpt-oss-120b, inkling, nemotron-ultra) start at
-OpenRouter.
+All fourteen are open-weight. Refs are listed in preference order
+(`opencode-go/...` is flat-rate; `opencode/...` targets OpenCode Zen). The four
+models OpenCode Go does not carry (kimi-k2.6, gpt-oss-120b, inkling,
+nemotron-ultra) start at OpenRouter.
 
 | Model | Capabilities | Vuln | Exploit | Remediation | Triage | Gateway refs |
 | --- | --- | --- | --- | --- | --- | --- |

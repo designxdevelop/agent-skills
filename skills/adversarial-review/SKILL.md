@@ -19,11 +19,11 @@ Read [references/harnesses.md](references/harnesses.md) before launching a revie
 | --- | --- | --- |
 | Opus 5.5 | `claude-opus-5-5` | medium |
 | GPT-6.1 Sol | `gpt-6.1-sol` | medium |
-| Gemini 4 Carbon | `google/gemini-4-carbon` (OpenCode; Cursor fallback) | medium |
+| Gemini 4 Carbon | `google/gemini-4-carbon#medium` (OpenCode) / `gemini-4-carbon-medium` (Cursor fallback) | medium |
 
 Every reviewer runs at medium effort. Do not raise or lower it unless the user asks.
 
-Name the model id this session is already running. Drop the reviewer whose id matches it; the caller is that seat. An unknown caller id drops nothing. An explicit user override replaces a reviewer only when the replacement is named. Say which reviewers ran.
+Name the model id this session is already running. Drop the reviewer whose model matches it (ignoring provider prefixes and effort suffixes); the caller is that seat. An unknown caller id drops nothing. An explicit user override replaces a reviewer only when the replacement is named. Say which reviewers ran.
 
 ## Prepare the brief
 

@@ -49,18 +49,21 @@ scope; use [data-oriented-design](../data-oriented-design/SKILL.md).
    `json_extract` or parsing a JSON text column to read one field. Report only: the
    change needs a migration and a backfill.
 
-## Working across repositories
+## Working
 
-- Pull every repository first. Do not edit checkouts that have uncommitted work or a
-  feature branch checked out. Create a worktree from the default branch, for example
+- For multi-repo sweeps, fetch first (`git fetch`)—do not pull or edit checkouts that
+  have uncommitted work or a feature branch checked out. Create a worktree from the
+  default branch, for example
   `git worktree add ../.perf-worktrees/<repo> -b perf/hot-path-audit origin/HEAD`.
 - When auditing many repositories, give each subagent the checks and traps above.
   Have each finding return `file:line`, the check number, why the code is hot, the
   proposed diff, and its risk.
-- Apply only high-confidence, behavior-preserving fixes. Run the repository's
-  typecheck and tests. Leave commits, pushes, and pull requests to the user.
+- When asked to apply fixes (not report-only), make only high-confidence,
+  behavior-preserving changes, run the repository's typecheck and tests, and leave
+  commits, pushes, and pull requests to the user.
 
 ## Report
 
 For each repository, list what was fixed, what was recommended but not applied and
-why, what was skipped and why, plus the worktree branch and verification result.
+why, what was skipped and why, plus the branch or worktree (if used) and verification
+result.
