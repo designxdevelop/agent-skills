@@ -9,6 +9,7 @@ declare -a ROOTS=(
   "$HOME/.codex/skills"
   "$HOME/.config/opencode/skills"
   "$HOME/.claude/skills"
+  "$HOME/.gemini/config/skills"
 )
 
 printf '%-34s %7s %9s %9s\n' 'Root' 'Entries' 'Symlinks' 'Standalone'
@@ -46,7 +47,7 @@ else
   printf '\nPStack: %s skill(s) still linked into the shared hub.\n' "$pstack_hub"
 fi
 
-printf '\nT3 Code reads the hub and the Cursor, Claude, Codex, and OpenCode spokes.\n'
+printf '\nT3 Code reads the hub and the Cursor, Claude, Codex, OpenCode, and Antigravity spokes.\n'
 printf 'It does not read ~/.config/agents/skills.\n'
 if [[ -L "$HOME/.config/agents/skills" ]]; then
   t3_target="$(readlink -f "$HOME/.config/agents/skills")"

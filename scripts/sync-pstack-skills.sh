@@ -53,11 +53,13 @@ declare -a SPOKE_DIRS=(
   "$HOME/.claude/skills"
   "$HOME/.codex/skills"
   "$HOME/.config/opencode/skills"
+  "$HOME/.gemini/config/skills"
 )
 declare -a SPOKE_REL=(
   "../../.agents/skills"
   "../../.agents/skills"
   "../../.agents/skills"
+  "../../../.agents/skills"
   "../../../.agents/skills"
 )
 

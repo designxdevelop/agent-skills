@@ -134,7 +134,7 @@ This repo is the source of truth for machine-wide agent configuration on Austin'
 
 | Path in repo  | Sync target                                                  | Purpose                                             |
 | ------------- | ------------------------------------------------------------ | --------------------------------------------------- |
-| `skills/*/`   | `~/.agents/skills/*` and the Cursor, Claude, Codex, and OpenCode spokes T3 Code reads | Custom DXD skills                                   |
+| `skills/*/`   | `~/.agents/skills/*` and the Cursor, Claude, Codex, OpenCode, and Antigravity spokes T3 Code reads | Custom DXD skills                                   |
 
 Run a full sync anytime:
 
@@ -168,9 +168,9 @@ the connected provider: Cursor reads `~/.cursor/skills`, `~/.agents/skills`,
 `~/.codex/skills`, and `~/.claude/skills` (and those same directories under the
 session working directory); Claude reads `~/.claude/skills`; Codex reads
 `~/.codex/skills`, `~/.agents/skills`, and its installed plugins; OpenCode reads
-`~/.config/opencode/skills`. The sync script links each skill into those
-directories. A leftover directory symlink at `~/.config/agents/skills` is not
-that discovery path.
+`~/.config/opencode/skills`; Antigravity reads `~/.gemini/config/skills`. The
+sync script links each skill into those directories. A leftover directory symlink
+at `~/.config/agents/skills` is not that discovery path.
 
 ### Open PStack (Claude, Codex, and chat hosts)
 
