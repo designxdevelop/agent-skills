@@ -28,7 +28,7 @@ the plugin, not both, to avoid duplicate skills.
 | [data-oriented-design](skills/data-oriented-design/SKILL.md)         | Redesign profiled hot data structures with flat arrays, index handles, struct-of-arrays, bitsets, and no caches |
 | [derive-client](skills/derive-client/SKILL.md)                         | Capture browser traffic as HAR, then derive a reusable HTTP/CLI client instead of driving the browser every time              |
 | [dxd-code-review](skills/dxd-code-review/SKILL.md)                     | Run an extremely strict DXD-style maintainability review for abstraction quality, giant files, and spaghetti-condition growth |
-| [fimo-work-routing](skills/fimo-work-routing/SKILL.md) | Keep recurring site operations in Fimo and build new pages with Codex or Claude Code via Fimo MCP |
+| [fimo-work-routing](skills/fimo-work-routing/SKILL.md) | Keep lightweight research, bounded upkeep, and Routines in Fimo; hand off briefs for heavy or deeper-context work to an external harness via Fimo MCP |
 | [hot-path-audit](skills/hot-path-audit/SKILL.md)                     | Scan hot paths for sequential awaits, whole-row reads, redundant URL parsing, per-call regexes, and large-JSON key reads       |
 | [i-have-adhd](skills/i-have-adhd/SKILL.md)                             | Shape responses for ADHD-friendly reading with direct outcomes, bounded actions, and visible state                            |
 | [learn](skills/learn/SKILL.md)                                         | Learn from Codex and OpenCode sessions to propose evidence-backed skill and instruction improvements                          |
