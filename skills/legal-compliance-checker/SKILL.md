@@ -2,8 +2,10 @@
 name: legal-compliance-checker
 description: >-
   Audit an app's legal and compliance implementation before launch or after
-  changes to signup, tracking, email, billing, or user uploads. Check six common
-  risks with US-first jurisdiction scoping and targeted international coverage.
+  changes to signup, tracking, email, billing, or user uploads. Covers six
+  common risks—COPPA children's privacy, third-party fonts, session replay/CIPA,
+  CAN-SPAM marketing email, subscription auto-renewal/ROSCA, and DMCA safe
+  harbor—with US-first jurisdiction scoping and targeted international coverage.
 ---
 
 # Legal Compliance Checker
@@ -51,8 +53,8 @@ runtime access is unavailable, identify the resulting uncertainty.
 For each of the six checks, record:
 
 - Applicability: applies, does not apply with reason, or unresolved with missing facts.
-- Evidence: file and line, observed flow, network request, configuration, or external record.
 - Result: verified control, confirmed gap, potential risk, or not verified.
+- Evidence: file and line, observed flow, network request, configuration, or external record.
 - Action: smallest useful fix, verification method, and any owner or counsel dependency.
 
 Do not label absent evidence a confirmed violation or treat a present policy
@@ -70,11 +72,8 @@ or registered agent. Prepare concrete proposed changes and identify business
 facts needed to finish them. External filings, payments, publication, and
 production vendor changes require authorization for those actions.
 
-Test behavior that addresses the finding: pre-consent network activity, blocked
-collection paths, unsubscribe suppression, billing consent and cancellation,
-or takedown processing. A changed string alone does not verify compliance.
-Masking must prevent collection before transmission; hiding data in a replay
-viewer is insufficient. Check affected build/type/lint commands as appropriate.
+Verify the actual runtime, network, or data behavior that addresses each finding;
+a changed string or policy page alone does not verify compliance.
 
 ## Deliver the audit
 

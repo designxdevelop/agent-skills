@@ -89,10 +89,10 @@ The two types have different limits. Do not mix the two types in one paragraph.
 
 After you write, check your text. Do these steps:
 
-1. If you can run scripts, run this command from this skill directory: `python3 scripts/ste_check.py --mode <procedural|descriptive> <file>`.
+1. If you can run scripts, run this command from any directory: `python3 <skill-dir>/scripts/ste_check.py --mode <procedural|descriptive|mixed> <file>`. Omit `<file>` to pipe draft text to standard input.
 2. If you cannot run scripts, do a manual scan of the checklist below.
 3. Correct each error.
-4. Check the text again. Stop only when the text has no errors.
+4. Check the text again. Stop when no real STE errors remain. (The script uses pattern rules and can report excluded items such as official names.)
 
 Manual scan checklist:
 
@@ -131,4 +131,4 @@ Copied from [0xpili/simplified-technical-english](https://github.com/0xpili/simp
 at commit `1e148d670cba46685ad2b4c3f2354a637a7fdbbe`.
 The original [MIT license](LICENSE) and [ASD copyright notice](NOTICE.md) are included.
 Resolve the script and reference paths in this skill relative to this skill directory.
-Local changes clarify the command directory and remove a trailing blank line from the word list.
+Local changes clarify the script command and loop exit, remove a trailing blank line from the word list, and fix `WEAR`, `WALK`, and five missing regular verb forms in `references/word-list.md`.

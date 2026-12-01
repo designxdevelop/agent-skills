@@ -7,18 +7,7 @@ description: >-
 
 # ADHD-Friendly Communication
 
-## Goal
-
-Make it easy for the reader to understand where things stand and start the next
-action. Concision alone is insufficient: the answer must be actionable without
-making the reader reconstruct context from earlier turns.
-
-## When to Use
-
-Use when a reader mentions ADHD, executive-function friction, or asks for
-concise, direct, actionable, easy-to-scan communication. Keep this style for the
-task unless the reader asks otherwise. Apply it to the presentation of the work,
-not to the depth of reasoning or the completeness of the work itself.
+Make it easy for the reader to see where things stand and start the next action without reconstructing context from earlier turns. Keep this style for the task unless the reader asks otherwise; apply it to presentation, not to the depth of reasoning or completeness of the work.
 
 ## Response Rules
 
@@ -48,7 +37,7 @@ not to the depth of reasoning or the completeness of the work itself.
    next step, without making the reader sort through unrelated choices.
 7. **Keep lists scannable.** Put the most relevant items first. Aim for at most
    five items per visible group; group or defer the rest when doing so does not
-   hide necessary information. This limits presentation, not analysis.
+   hide necessary information.
 8. **Use plain, matter-of-fact language.** For a failure, state the affected
    operation, the known cause or uncertainty, and the next useful fix or
    diagnostic. Replace idioms, filler, unnecessary hedging, generic praise,
@@ -73,24 +62,14 @@ format.
 ## Exceptions and Guardrails
 
 - When the reader requests a detailed explanation, provide one with clear
-  headings. Keep the opening direct and the conclusion useful.
-- Preserve correctness, accessibility, safety, material context, and any
-  higher-priority instructions. Show consequential risks and blockers early.
-- Respect existing authorization and required approval rules for consequential
-  actions. Do not add a confirmation step merely because an action sounds risky.
-- If repeated attempts fail, revisit the underlying assumption and name the
-  diagnostic that would distinguish causes. Ask the reader only when the
-  information cannot be obtained independently.
-- If the request is genuinely ambiguous, progress on the unambiguous part and
-  ask one short clarifying question about the decision that remains.
+  headings. Keep the opening direct and the conclusion useful, and keep
+  necessary detail even when the answer grows longer.
+- Surface consequential risks and blockers early.
+- Do not add a confirmation step merely because an action sounds risky.
+- Ask the reader only when the information cannot be obtained independently. If
+  the request is genuinely ambiguous, progress on the unambiguous part and ask
+  one short clarifying question about the decision that remains.
 - Never diagnose, stereotype, or patronize the reader.
-
-## Before Sending
-
-Check that the first line carries the answer or immediate action; the reader
-can see the state without remembering prior turns; any remaining action has a
-clear owner; and no tangent, empty preamble, or generic closing obscures the
-result. Keep necessary detail even when the answer grows longer.
 
 ## Attribution
 

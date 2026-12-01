@@ -30,7 +30,9 @@ build-time font downloads may produce self-hosted assets and no visitor request.
 Account for IP addresses and other transmitted information, existing notices,
 vendor relationships, and applicable privacy laws.
 
-US-only apps have no blanket GDPR font-hosting mandate. For EU/UK or other
+US-only apps have no blanket GDPR font-hosting mandate; do not turn a German
+court's fact-specific font decision into a universal US prohibition or automatic
+damages calculation. For EU/UK or other
 markets, read [international scope](international.md). Consider licensed local
 hosting as a data-minimizing fix; verify no residual remote import, rendering,
 weights, and license compliance. Report this as mitigation unless an applicable
@@ -49,7 +51,8 @@ party/vendor roles, communication type, and current case law matter. Do not
 state automatic liability per session. Disable unnecessary replay or ensure
 appropriate prior consent and exclusion of sensitive inputs before collection.
 Verify no replay traffic before required consent, refusal/revocation behavior,
-and raw payload masking. Masking alone does not resolve consent or interception
+and raw payload masking (masking must prevent collection before transmission;
+hiding data in a replay viewer is insufficient). Masking alone does not resolve consent or interception
 questions; escalate unresolved legal interpretation to counsel.
 
 Source: [California Penal Code section 631](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=631.&lawCode=PEN).
@@ -110,7 +113,7 @@ Check notice-and-takedown and counter-notice handling, repeat-infringer policy
 and implementation, and other applicable safe-harbor conditions. Registration
 alone does not establish eligibility; lacking it does not automatically prove
 infringement or damages. Check current fees and renewal intervals at filing time
-instead of hardcoding the post's figures. Prepare registration instructions and
+instead of hardcoding fee or renewal figures. Prepare registration instructions and
 identify the responsible owner; do not submit a filing or invent agent details.
 
 Sources: [Copyright Office section 512 resources](https://www.copyright.gov/512/index.html)

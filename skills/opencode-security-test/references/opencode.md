@@ -43,8 +43,7 @@ the result for residual secrets before including excerpts in a report.
 
 ## Launch and monitor
 
-Create the private temporary artifact directory and save `handoff.md` there.
-Use the host's file tools or a quoted heredoc to write literal text. Never
+Write `handoff.md` with the host's file tools or a quoted heredoc—never
 interpolate the user's request into shell code. Set the working directory
 through the process tool; avoid assuming every version supports `--dir`.
 
@@ -62,20 +61,13 @@ array when available. Capture stdout and stderr separately in the private
 artifact directory without losing the process exit status. Do not use
 `--continue`: an unrelated previous session can contaminate context.
 
-If installed help supports `--standalone`, prefer it for a private server
-instead of reusing an unrelated background service. Inspect effective sharing
-and tool permissions before launch, using that version's supported controls.
-Ensure automatic sharing is disabled for this session; do not overwrite global
-settings. Existing plugins, MCP servers, and broad permissions can expose more
-than the handoff describes. Restrict them through supported per-run controls
-or an isolated environment; if that cannot be done within authorization,
-report the limitation before launch. For a source-only audit, configure the
-installed version's permissions to deny edit, bash, and mutating MCP/custom
-tools while allowing only necessary reads and searches. If test commands are
-needed, use a disposable environment with a read-only source mount and a
-separate writable scratch directory, or narrowly permit verified commands
-through a supported approval interface. Do not assume built-in agent names
-such as `plan` enforce read-only behavior on every installation.
+Before launching, apply per-run isolation controls supported by the installed version:
+
+- **Private server**: prefer `--standalone` when supported instead of reusing an unrelated background service.
+- **Sharing off**: inspect effective sharing settings and ensure automatic sharing is disabled for this session without overwriting global settings.
+- **Plugins & MCP**: existing plugins, MCP servers, and broad permissions can expose more than the handoff authorizes; restrict them via per-run controls or an isolated environment, or report the limitation before launch.
+- **Source-only audits**: configure permissions to deny edit, bash, and mutating MCP/custom tools while allowing only necessary reads and searches. Do not assume built-in agent names such as `plan` enforce read-only behavior on every installation.
+- **Active tests**: use a disposable environment with a read-only source mount and a separate writable scratch directory, or narrowly permit verified commands through a supported approval interface.
 
 Use the host's process/session handle to monitor output and stop at the agreed
 deadline. Do not add `--auto` or equivalent permission bypass flags. If the run

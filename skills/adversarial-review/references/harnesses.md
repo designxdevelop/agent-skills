@@ -10,12 +10,12 @@ Read this before launching a reviewer. Use only the ids below or an id a live ca
 | GPT-6.1 Sol | `gpt-6.1-sol` | `-c model_reasoning_effort="medium"` | `codex` |
 | Gemini 4 Carbon | `google/gemini-4-carbon#medium` (OpenCode, default) / `gemini-4-carbon-medium` (Cursor, fallback) | effort is in the id | `opencode`, else `agent` |
 
-Claude Code subagents stay on Claude and Codex subagents stay on OpenAI, so each reviewer runs through its own lab's CLI. From Cursor or OpenCode, a native catalog id is fine when that catalog prints it; otherwise use the CLI below.
+Claude Code subagents stay on Claude and Codex subagents stay on OpenAI, so each reviewer runs through its own lab's CLI. From Cursor or OpenCode, a read-only native subagent using a model id printed by that catalog is fine; otherwise use the CLI below.
 
 ## Detect binaries and auth
 
 ```bash
-command -v claude codex opencode agent
+command -v claude codex opencode agent cursor-agent
 opencode models | grep gemini-4-carbon
 claude auth status
 codex login status
@@ -54,8 +54,8 @@ codex exec -m gpt-6.1-sol -c model_reasoning_effort="medium" --sandbox read-only
 Gemini 4 Carbon, default through OpenCode when `opencode models` prints `google/gemini-4-carbon`:
 
 ```bash
-opencode run --model "google/gemini-4-carbon#medium" --file "$review_brief" \
-  "Perform the adversarial review in the attached handoff. Do not edit files. Return findings only."
+opencode run --agent plan --model "google/gemini-4-carbon#medium" --file "$review_brief" \
+  "Perform the adversarial review in the attached brief. Do not edit files. Return findings only."
 ```
 
 Gemini 4 Carbon fallback through Cursor when OpenCode is missing or lacks the model:

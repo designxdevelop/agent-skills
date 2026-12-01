@@ -40,10 +40,11 @@ awaits or whole-row reads, use [hot-path-audit](../hot-path-audit/SKILL.md).
 4. **Array of structs → struct of arrays** when hot loops read a few fields of many
    elements. Keep structs, or split hot and cold fields, when loops read most fields
    of each element together. Decide from the loop, not from taste.
-5. **Heap lists → inline-capacity lists** (`SmallVec`, `llvm::SmallVector`,
-   `std::inplace_vector`, Zig `BoundedArray`) when most lists are small. Choose the
-   capacity from measured sizes, keep the spill path working, and check that the
-   larger parent struct does not slow its own moves and copies.
+5. **Heap lists → inline-capacity lists** (`SmallVec`, `llvm::SmallVector`, or
+   fixed-capacity containers like `std::inplace_vector` / `ArrayVec` when a hard
+   bound exists) when most lists are small. Choose the capacity from measured sizes,
+   keep the spill or overflow path working, and check that the larger parent struct
+   does not slow its own moves and copies.
 6. **Array of bools → bitset** (`std::bitset`, `fixedbitset`, `std.bit_set`, a `u64`
    array). It is 8x smaller and scans with popcount and count-trailing-zeros. It
    loses per-element references, and concurrent writes to neighboring bits need
