@@ -47,17 +47,20 @@ mkdir -p "$AGENTS_HUB"
 #   Claude: ~/.claude/skills
 #   Codex: ~/.codex/skills, ~/.agents/skills, and installed plugins
 #   OpenCode: ~/.config/opencode/skills
+#   Antigravity: ~/.gemini/config/skills
 declare -a SPOKE_DIRS=(
   "$HOME/.cursor/skills"
   "$HOME/.claude/skills"
   "$HOME/.codex/skills"
   "$HOME/.config/opencode/skills"
+  "$HOME/.gemini/config/skills"
 )
 
 declare -a SPOKE_REL=(
   "../../.agents/skills"
   "../../.agents/skills"
   "../../.agents/skills"
+  "../../../.agents/skills"
   "../../../.agents/skills"
 )
 
