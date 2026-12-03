@@ -10,93 +10,81 @@ description: >-
 
 Prefer a small suite of focused E2Es that proves the product works. Optimize for
 confidence and maintenance burden across the whole suite, not the number of
-individually defensible tests. Keep the scope tied to the user's task; an
-ordinary edit is not a repository-wide audit.
+individually defensible tests. Keep scope tied to the user's task; an ordinary
+edit is not a repository-wide audit.
 
 ## Choose the strongest useful boundary
 
-- **Focused E2Es are the default for user-visible behavior:** critical journeys,
-  navigation, forms, approval flows, and downloads. Each test should have one clear
-  outcome and exercise the real application through that outcome. Avoid giant
-  all-purpose journeys and repeating the same setup-heavy flow for every variation.
-- **API/database integration tests own server contracts:** authorization, persistence,
-  accounting, idempotency, and failure recovery. Use real local storage where practical.
-- **Unit tests are selective exceptions:** complex parsing, algorithms, evidence rules,
-  serialization, or consequential edge cases that are difficult to exercise reliably
-  at a stronger boundary. Require a concrete reason for testing them in isolation.
-- **Simple component and helper tests are first candidates for removal:** rendering,
-  labels, ordinary callbacks, navigation wiring, trivial transformations, and private
-  call shapes rarely need separate tests when a focused journey already covers them.
+- **Focused E2Es own user-visible behavior:** critical journeys, navigation,
+  forms, approval flows, and downloads. Give each test one clear outcome through
+  the real application; avoid giant all-purpose journeys and setup-heavy repeats
+  for minor variations.
+- **API/database integration tests own server contracts:** authorization,
+  persistence, accounting, idempotency, and failure recovery, using real local
+  storage where practical.
+- **Unit tests are selective exceptions:** complex parsing, algorithms, evidence
+  rules, serialization, or consequential edge cases hard to exercise reliably at
+  a stronger boundary. Require a concrete reason for isolation.
+- **Simple component and helper tests are first candidates for removal:**
+  rendering, labels, ordinary callbacks, navigation wiring, trivial transforms,
+  and private call shapes rarely need separate tests once a focused journey
+  covers them.
 
-Do not recreate every deleted unit case as an E2E. Choose representative journeys
-and place consequential edge cases at the cheapest boundary that proves the real
-contract. Multiple test layers must earn their maintenance cost with distinct,
-material regression protection; merely exercising a different layer is insufficient.
-External service stubs can make E2Es deterministic, but identify what they leave
-unproven. Never mock the application behavior the test claims to verify.
+Do not recreate every deleted unit case as an E2E—pick representative journeys
+and put consequential edge cases at the cheapest boundary that proves the real
+contract. Every extra layer must add distinct regression protection. Stub only
+external services when needed for determinism (noting what stays unproven);
+never mock the application behavior under test.
 
-## Value check before adding or retaining a test
+## Value check and audit candidates
 
-Identify:
+Before adding or retaining a test, establish the observable outcome, a credible
+regression it catches, why a stronger boundary does not already own it, and the
+maintenance cost (setup, mocks, fixtures, seams). Prefer extending an existing
+owner over adding a suite; skip tests for trivial reversible edits; never add
+exports, flags, or hooks solely to test private internals. For bug regressions,
+show the pre-fix failure when practical.
 
-- The observable outcome and a credible regression the test detects.
-- Why a focused E2E or API/database test does not already prove the contract (and,
-  for a unit or component test, why isolated coverage materially improves confidence).
-- The setup, mocks, fixtures, and production seams the test requires us to maintain.
+A test's existence, speed, or ability to fail does not justify keeping it.
+Prioritize pruning or repairing:
 
-Prefer extending an existing owner test over creating another suite. Skip tests for
-trivial, reversible changes unless they protect a demonstrated regression or a
-consequential contract. Do not add exports, flags, injection hooks, or wrappers solely
-to make private implementation details testable.
+- Unit/component tests duplicated by a focused journey or integration test.
+- Trivial helper checks, exact copy/config inventories, and assertions fragile
+  to behavior-preserving refactors.
+- Assertion-free runs, self-comparisons, or expected outputs computed by the
+  code under test.
+- Mocks supplying the asserted behavior, negative cases rejected by unrelated
+  guards, or names promising behavior never asserted.
+- Test-only production exports and fixtures with no remaining owner.
 
-A test's existence, speed, or ability to fail is not enough reason to retain it.
-When several tests defend the same outcome, choose a surviving owner and consolidate.
-When a test protects no meaningful contract, remove it without inventing a replacement.
-For a bug regression, demonstrate the intended pre-fix failure when practical.
+Preserve real contracts (exact bytes, paths, provider fields, migrations,
+security, accounting, data integrity) at one appropriate boundary rather than
+duplicating them across layers.
 
-## Audit candidates
+## Workflow
 
-Prioritize:
-
-- Unit/component scenarios already covered by a focused journey or integration test.
-- Trivial helper checks, exact copy/configuration inventories, and assertions that
-  break under behavior-preserving refactors.
-- Assertion-free runs, self-comparisons, or expected results computed by the same helper.
-- Mocks that supply the asserted behavior; negative cases rejected by an unrelated guard.
-- Test names that promise behavior the assertions never exercise.
-- Test-only production exports and support machinery with no remaining useful owner.
-
-An exact byte, path, provider field, or migration can be a real contract. Preserve
-necessary security, accounting, data-integrity, and platform coverage at an appropriate
-boundary. Those labels do not automatically justify duplicate tests at every layer.
-
-## Audit workflow
-
-1. For broad audits, baseline the suite and map critical product journeys and server
-   contracts before reviewing individual tests. Check callers and relevant history
-   before calling a test obsolete.
-2. Choose the intended owners of those outcomes. Identify redundant lower-level tests
-   and setup costs; do not merely collect reasons each current test could be useful.
-3. Classify candidates as retain, repair, consolidate, or remove. For removal without
-   replacement, explain why the asserted detail does not warrant regression protection.
-   If coverage of a consequential contract is uncertain, retain it temporarily and
-   report the gap.
-4. Change one ownership boundary at a time. Establish necessary replacement proof
-   before removing existing protection. Remove test-only seams after checking callers.
-5. Run focused checks and required project verification, confirming relocated
-   assertions fail for the intended regression where feasible.
-
-Work through broad audits in reviewable batches. Judge success by a simpler suite
-with clear ownership, not a deletion quota or exhaustive coverage of every variation.
-Treat a failing retained test as a possible product defect, not a deletion opportunity.
+1. For broad audits, baseline the suite, map critical journeys and server
+   contracts, and check callers/history before calling any test obsolete.
+2. Assign intended owners and classify candidates as retain, repair,
+   consolidate, or remove. Remove zero-value tests without inventing
+   replacements (stating why the detail needs no protection); retain uncertain
+   consequential coverage temporarily and report the gap.
+3. Work in reviewable batches, one ownership boundary at a time. Establish
+   replacement proof before deleting existing coverage, and remove orphaned
+   test-only seams after checking callers.
+4. Run focused checks and required verification, confirming relocated assertions
+   fail for the intended regression where feasible. Treat a failing retained
+   test as a possible product defect, not a deletion opportunity.
 
 ## Handoff
 
-Report the maintenance reduced, tests retained/repaired/consolidated/removed (with path,
-test name, credible failure, and surviving owner for changed items), surviving E2E or
-integration owners, and why remaining unit tests warrant isolation. Include any
-production seam simplified, checks actually run, and unresolved risks. Distinguish
-pre-existing failures from audit-introduced failures.
+Report:
+- Maintenance reduced and any production seams simplified.
+- Tests retained, repaired, consolidated, or removed (path, test name, credible
+  failure, and surviving owner for changed items).
+- Surviving E2E/integration owners and why remaining unit tests warrant
+  isolation.
+- Checks run, unresolved risks, and pre-existing vs. audit-introduced failures.
 
 ## Source
 

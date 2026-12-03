@@ -1,3 +1,5 @@
 interface:
   display_name: "DXD Code Review"
   short_description: "Review code structure with a strict quality bar"
+policy:
+  allow_implicit_invocation: false

@@ -2,7 +2,7 @@
 
 Reusable skill definitions for AI coding agents. Each skill is a structured Markdown file that gives an agent the instructions, workflow, and guardrails it needs to perform a specific task — setting up CI, reviewing a diff, watching a pull request, and so on.
 
-Skills are designed to be portable across Codex, Claude Code, Cursor, Copilot, and other agent routers. The YAML frontmatter in each file provides the trigger metadata agents use to decide when to load the skill.
+Skills are designed to be portable across Codex, Claude Code, Cursor, OpenCode, Antigravity, and other agent routers. The YAML frontmatter in each file provides the trigger metadata agents use to decide when to load the skill.
 
 ## Quick start
 
@@ -148,13 +148,10 @@ Audit the active roots without changing them:
 ./scripts/audit-agent-skills.sh
 ```
 
-That runs:
-
-1. `./scripts/sync-agent-symlinks.sh` — custom skills
-
-Default sync unlinks any PStack copies from the shared hub so Codex, Claude,
-OpenCode, and T3 do not load the Cursor plugin catalog. The Cursor plugin stays
-installed. Use `open-pstack` for the portable adaptation in other hosts.
+Default sync runs `./scripts/sync-agent-symlinks.sh` for custom skills and unlinks
+any PStack copies from the shared hub so Codex, Claude, OpenCode, Antigravity, and
+T3 do not load the Cursor plugin catalog. The Cursor plugin stays installed. Use
+`open-pstack` for the portable adaptation in other hosts.
 
 Add `--with-pstack` only if you intentionally want that catalog back in every
 harness:

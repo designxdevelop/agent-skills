@@ -1,0 +1,3 @@
+interface:
+  display_name: "Hot-Path Audit"
+  short_description: "Find cheap, reviewable hot-path performance wins"

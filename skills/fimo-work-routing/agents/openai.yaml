@@ -1,0 +1,3 @@
+interface:
+  display_name: "Fimo Work Routing"
+  short_description: "Route site work between Fimo and an external harness"

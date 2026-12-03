@@ -111,10 +111,10 @@ You must also compare your words with `references/word-list.md`.
 
 ## Reference files
 
-- `references/writing-rules.md` — all 53 rules and 4 recommendations, with examples. Read this file when you rewrite a document or when a rule is not clear.
-- `references/word-list.md` — the 869 approved words with their parts of speech and forms.
-- `references/substitutions.md` — replacements for frequent unapproved words, and the categories of technical names and technical verbs.
-- `examples/before-after.md` — examples of text before and after the change to STE.
+- [references/writing-rules.md](references/writing-rules.md) — all 53 rules and 4 recommendations, with examples. Read this file when you rewrite a document or when a rule is not clear.
+- [references/word-list.md](references/word-list.md) — the 869 approved words with their parts of speech and forms.
+- [references/substitutions.md](references/substitutions.md) — replacements for frequent unapproved words, and the categories of technical names and technical verbs.
+- [examples/before-after.md](examples/before-after.md) — examples of text before and after the change to STE.
 
 ## Basis
 
@@ -131,4 +131,5 @@ Copied from [0xpili/simplified-technical-english](https://github.com/0xpili/simp
 at commit `1e148d670cba46685ad2b4c3f2354a637a7fdbbe`.
 The original [MIT license](LICENSE) and [ASD copyright notice](NOTICE.md) are included.
 Resolve the script and reference paths in this skill relative to this skill directory.
-Local changes clarify the script command and loop exit, remove a trailing blank line from the word list, and fix `WEAR`, `WALK`, and five missing regular verb forms in `references/word-list.md`.
+Local changes clarify the script command and loop exit.
+They also remove an extra blank line and fix `WEAR`, `WALK`, and five missing regular verb forms in `references/word-list.md`.

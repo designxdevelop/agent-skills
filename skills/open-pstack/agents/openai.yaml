@@ -1,0 +1,3 @@
+interface:
+  display_name: "Open PStack"
+  short_description: "Run portable pstack debugging, design, and perf workflows"

@@ -10,7 +10,7 @@ Read this before launching a reviewer. Use only the ids below or an id a live ca
 | GPT-6.1 Sol | `gpt-6.1-sol` | `-c model_reasoning_effort="medium"` | `codex` |
 | Gemini 4 Carbon | `google/gemini-4-carbon#medium` (OpenCode, default) / `gemini-4-carbon-medium` (Cursor, fallback) | effort is in the id | `opencode`, else `agent` |
 
-Claude Code subagents stay on Claude and Codex subagents stay on OpenAI, so each reviewer runs through its own lab's CLI. From Cursor or OpenCode, a read-only native subagent using a model id printed by that catalog is fine; otherwise use the CLI below.
+Claude Code, Codex, and Antigravity subagents stay on their own lab's models, so each reviewer runs through its own lab's CLI. From Cursor, OpenCode, or another multi-provider host that supports read-only cross-lab delegation, a read-only native subagent using a model id printed by that catalog is fine; otherwise use the CLI below.
 
 ## Detect binaries and auth
 
@@ -40,7 +40,7 @@ Opus 5.5:
 
 ```bash
 cat "$review_brief" | claude -p --model claude-opus-5-5 --effort medium \
-  --tools "Read,Grep,Glob" --permission-prompts none --output-format text \
+  --tools "Read,Grep,Glob" --permission-mode dontAsk --output-format text \
   "Perform the adversarial review in the piped brief. Do not edit files. Return findings only."
 ```
 
@@ -48,7 +48,7 @@ GPT-6.1 Sol:
 
 ```bash
 codex exec -m gpt-6.1-sol -c model_reasoning_effort="medium" --sandbox read-only \
-  --output-last-message "$review_out" - < "$review_brief"
+  --ephemeral --output-last-message "$review_out" - < "$review_brief"
 ```
 
 Gemini 4 Carbon, default through OpenCode when `opencode models` prints `google/gemini-4-carbon`:
@@ -67,6 +67,6 @@ agent -p --mode=ask --model gemini-4-carbon-medium --output-format text --trust 
 
 The `#medium` suffix is the OpenCode variant (`provider/model#variant`).
 
-Never pass `--dangerously-skip-permissions`, `--sandbox workspace-write`, `--dangerously-bypass-approvals-and-sandbox`, `--force`, `--yolo`, or `--auto`.
+Never pass `--dangerously-skip-permissions`, `--permission-mode bypassPermissions`, `--sandbox workspace-write`, `--sandbox danger-full-access`, `--dangerously-bypass-approvals-and-sandbox`, `--approve-for-me`, `--force`, `--yolo`, or `--auto`.
 
 Sources: [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference), [Codex CLI reference](https://developers.openai.com/codex/cli/reference), [Cursor CLI parameters](https://cursor.com/docs/cli/reference/parameters), [OpenCode CLI](https://opencode.ai/docs/cli/).
