@@ -38,6 +38,7 @@ the plugin, not both, to avoid duplicate skills.
 | [paper-design](skills/paper-design/SKILL.md)                           | Create and review native editable Paper designs through the direct Paper MCP                                                  |
 | [pr-babysit](skills/pr-babysit/SKILL.md) | Watch or repair PRs with existing monitors, one writer, and safe merge and stack handling |
 | [quick-fix-deploy-sync](skills/quick-fix-deploy-sync/SKILL.md)         | Fast-forward sync production and staging branches for hotfixes, backports, and quick deploys                                  |
+| [repo-drift-cleanup](skills/repo-drift-cleanup/SKILL.md)               | Replace enforceable agent-facing prose with code, types, lints, and tests, then prune remaining text via blinded ablation eval |
 | [simplified-technical-english](skills/simplified-technical-english/SKILL.md) | Write and check ASD-STE100 when the user asks for STE, Simplified Technical English, or controlled language |
 | [test-audit](skills/test-audit/SKILL.md)                               | Prefer focused E2Es and API/database contracts; prune redundant unit and component tests                    |
 | [ui-text-audit](skills/ui-text-audit/SKILL.md)                         | Audit every screen for redundant, verbose, or unnecessary UI text and remove what doesn't help the user                       |
