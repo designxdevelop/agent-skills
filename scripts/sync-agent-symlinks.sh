@@ -40,14 +40,8 @@ fi
 mkdir -p "$AGENTS_HUB"
 
 # Spoke dirs symlink into the shared hub (relative paths from each spoke root).
-# T3 Code nightly (com.t3tools.t3code) does not read ~/.config/agents/skills.
-# It discovers skills from the connected provider:
-#   Cursor: ~/.cursor/skills, ~/.agents/skills, ~/.codex/skills, ~/.claude/skills,
-#           and the same four directories under the session cwd
-#   Claude: ~/.claude/skills
-#   Codex: ~/.codex/skills, ~/.agents/skills, and installed plugins
-#   OpenCode: ~/.config/opencode/skills
-#   Antigravity: ~/.gemini/config/skills
+# Only spokes whose parent harness directory exists are populated, so uninstalled
+# harnesses do not get empty dot-folders created in $HOME.
 declare -a SPOKE_DIRS=(
   "$HOME/.cursor/skills"
   "$HOME/.claude/skills"
@@ -64,6 +58,20 @@ declare -a SPOKE_REL=(
   "../../../.agents/skills"
 )
 
+# Prune stale symlinks pointing at removed skills from this repo.
+for hub_entry in "$AGENTS_HUB"/*; do
+  [[ -L "$hub_entry" ]] || continue
+  target="$(readlink "$hub_entry")"
+  if [[ "$target" == "$SKILLS_DIR"/* && ! -e "$hub_entry" ]]; then
+    stale_name="$(basename "$hub_entry")"
+    rm "$hub_entry"
+    log "  pruned stale hub/$stale_name"
+    for spoke_dir in "${SPOKE_DIRS[@]}"; do
+      [[ -L "$spoke_dir/$stale_name" && ! -e "$spoke_dir/$stale_name" ]] && rm "$spoke_dir/$stale_name"
+    done
+  fi
+done
+
 synced=0
 
 for skill_path in "$SKILLS_DIR"/*/; do
@@ -76,6 +84,7 @@ for skill_path in "$SKILLS_DIR"/*/; do
   for i in "${!SPOKE_DIRS[@]}"; do
     spoke_dir="${SPOKE_DIRS[$i]}"
     spoke_rel="${SPOKE_REL[$i]}"
+    [[ -d "$(dirname "$spoke_dir")" ]] || continue
     mkdir -p "$spoke_dir"
     link_skill "${spoke_rel}/${name}" "${spoke_dir}/${name}"
   done

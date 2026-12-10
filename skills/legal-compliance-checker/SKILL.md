@@ -77,10 +77,4 @@ a changed string or policy page alone does not verify compliance.
 
 ## Deliver the audit
 
-Lead with consequential findings and the market scope. Use a six-row table with
-check, applicability, result, evidence, and next action. Follow with prioritized
-fixes, completed changes and verification, and unresolved facts requiring an
-owner or counsel. Keep verified facts distinct from assumptions. Flag other
-material risks encountered (for example state privacy rights, accessibility,
-health/financial data, or misleading claims) as outside this checklist rather
-than declaring the whole app compliant.
+Lead with consequential findings and the market scope. Summarize the checks in scope in a table with check, applicability, result, evidence, and next action (all six rows for a full audit, or only the requested checks for a scoped audit). Follow with prioritized fixes, completed changes and verification, and unresolved facts requiring an owner or counsel. Keep verified facts distinct from assumptions. Flag other material risks encountered (for example state privacy rights, accessibility, health/financial data, or misleading claims) as outside this checklist rather than declaring the whole app compliant.

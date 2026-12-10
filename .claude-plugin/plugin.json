@@ -1,7 +1,7 @@
 {
   "name": "dxd-skills",
   "description": "Reusable skills for coding agents across software engineering, interface design, writing, research, and project workflows.",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "author": {
     "name": "Design X Develop LLC",
     "email": "austin@designxdevelop.com",
@@ -17,7 +17,6 @@
     "writing",
     "ui-text",
     "design",
-    "paper",
     "api-client",
     "deploy"
   ]

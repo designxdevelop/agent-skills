@@ -1,6 +1,6 @@
 {
   "name": "dxd-skills",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "Reusable skills for coding agents across software engineering, interface design, writing, research, and project workflows.",
   "author": {
     "name": "Design X Develop LLC",
@@ -18,7 +18,6 @@
     "writing",
     "ui-text",
     "design",
-    "paper",
     "api-client",
     "deploy"
   ],
@@ -26,13 +25,12 @@
   "interface": {
     "displayName": "DXD Skills",
     "shortDescription": "Skills for code, design & copy",
-    "longDescription": "DXD Skills is a collection of reusable workflows for developers, designers, and teams working with coding agents. Its main purpose is to improve software development and the design, writing, research, compliance, and project work that supports it.\n\nEngineering skills review code structure, run cross-lab adversarial bug reviews, investigate bugs and architecture with Open PStack, babysit pull requests, audit hot-path performance and data-oriented layouts, set up CI verification, simplify test suites, run authorized security tests via OpenCode, derive HTTP clients or CLIs from browser traffic, and sync deployment branches.\n\nDesign, writing, and site skills create and edit designs in Paper, trim unnecessary UI text, write Simplified Technical English when asked, produce reusable company profiles, audit six common legal compliance risks, and route Fimo site work.\n\nAgent workflow skills audit and prune drifted repo instructions with blinded ablation evals, learn from recent agent sessions to improve reusable skills, and adapt communication for readers with ADHD.\n\nThe plugin provides skill instructions and supporting files. Workflows use your agent's workspace and enabled tools; the package does not include a hosted service or MCP server.",
+    "longDescription": "DXD Skills is a collection of reusable workflows for developers, designers, and teams working with coding agents. Its main purpose is to improve software development and the UX copy, compliance, and project workflows that support it.\n\nEngineering skills review code structure, run cross-lab adversarial bug reviews, babysit pull requests, audit hot-path performance and data-oriented layouts, set up CI verification, simplify test suites, run authorized security tests via OpenCode, derive HTTP clients or CLIs from browser traffic, and sync deployment branches.\n\nProduct and site skills trim unnecessary UI text, audit six common legal compliance risks, and route Fimo site work.\n\nAgent workflow skills replace enforceable repo prose with code/lints/tests (with optional blinded ablation evals), learn from recent agent sessions to improve reusable skills, and adapt communication for readers with ADHD.\n\nThe plugin provides skill instructions and supporting files. Workflows use your agent's workspace and enabled tools; the package does not include a hosted service or MCP server.",
     "developerName": "Design X Develop LLC",
     "category": "Developer Tools",
     "capabilities": [
       "Review code structure",
       "Run cross-lab adversarial bug reviews",
-      "Investigate bugs and architecture",
       "Watch, repair, and land pull requests",
       "Audit hot-path performance and data layouts",
       "Set up CI verification",
@@ -41,10 +39,7 @@
       "Derive HTTP clients and CLIs",
       "Sync deployment branches",
       "Audit six app legal compliance risks",
-      "Create and edit Paper designs",
       "Improve UI text",
-      "Write Simplified Technical English",
-      "Research and write company profiles",
       "Route Fimo site work",
       "Audit and prune repo agent prose",
       "Improve skills from agent sessions",

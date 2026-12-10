@@ -25,10 +25,9 @@ within authorized targets and limits.
   child—offer the user's options: switch the session model (picker or
   `--model provider/model`), use a configured open-weight OpenCode subagent, or
   delegate via [references/opencode.md](references/opencode.md).
-- **Delegated** (running from Claude Code, Codex, Cursor, Antigravity, or
-  another external harness): read [references/opencode.md](references/opencode.md)
-  to prepare a scoped brief, discover the installed CLI, launch an isolated
-  OpenCode child session, and collect its transcript.
+- **Delegated** (running from Claude Code, Codex, or another external harness):
+  read [references/opencode.md](references/opencode.md) to prepare a scoped
+  brief, launch an isolated OpenCode child session, and collect its transcript.
 
 ## Establish scope
 

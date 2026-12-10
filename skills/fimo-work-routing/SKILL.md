@@ -8,13 +8,13 @@ description: Route Fimo site work between Fimo agents and Routines and an extern
 Scope and context drive where work runs, not whether it is one-off or recurring: a one-off search scan can stay in Fimo, while a recurring redesign still belongs in the external harness.
 
 - **Keep in Fimo**: lightweight site research, bounded upkeep, and Routines that benefit from Fimo's schedules, site-change triggers, or connected site data. Examples include one-off search or SEO/GEO scans, broken-link monitoring, accessibility checks, CMS maintenance, and scoped updates to existing content.
-- **Move to the external agent harness** (Claude Code, Codex, or the user's preferred harness): heavy implementation or work that requires deeper project context. Examples include new pages, full page drafts, layout or recurring redesigns, and substantial changes to routes, components, or schemas.
+- **Move to the external agent harness**: heavy implementation or work that requires deeper project context. Examples include new pages, full page drafts, layout or recurring redesigns, and substantial changes to routes, components, or schemas.
 
 ## Research-to-brief handoff
 
 Make the handoff explicit when Fimo research or a Routine finds something worth pursuing:
 
-1. Carry the **finding, sources, and brief** out of Fimo into Claude Code, Codex, or the user's preferred harness.
+1. Carry the **finding, sources, and brief** out of Fimo into the external agent harness.
 2. In the external harness, combine that material with the rest of the project context (the linked checkout, codebase, brand/product context, and current Fimo docs) to investigate, draft, or implement the change.
 3. Use Fimo MCP (`https://api.fimo.ai/api/mcp`) for authorized site access when needed, and the documented Fimo CLI for operations MCP does not expose.
 4. Once the change ships, let Fimo resume monitoring through its Routines.

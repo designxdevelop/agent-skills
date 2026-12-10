@@ -8,10 +8,9 @@ description: >-
 
 # CI Verify Setup
 
-Give coding agents one dependable local verification command and mirror that exact command in CI so local and remote feedback agree.
+Give coding agents one dependable local verification command and run that exact command in CI so local and remote feedback agree.
 
-1. **Inspect existing setup**: check the package manager, lockfile, supported runtimes, scripts, current CI config, and contributor/agent docs to see what tests, linting, typechecking, formatting, and builds already exist.
-2. **Define one local verification command**: reuse an existing command if it already covers the important checks; otherwise add one named by local convention (`verify`, `check`, or the repo's established equivalent) composed from existing scripts. Do not introduce a new package manager, lockfile, linter, formatter, or test framework just to make CI exist—if the repo has no runnable checks yet, ask the user which checks to add.
-3. **Keep CI aligned**: configure CI to install dependencies using the repo's lockfile and supported runtime versions (matching the default branch) and run the exact same local verification command rather than a separate checklist. Never delete existing CI jobs without stating what replaces their coverage.
-4. **Document the path**: record the exact verification command in README, contributing docs, or agent instructions, including any checks intentionally excluded and why.
-5. **Verify honestly**: run the local verification command and validate workflow syntax where possible. Never weaken tests, suppress type errors, or skip checks to make CI pass; report pre-existing failures or environment blockers clearly.
+- **One local command:** Reuse an existing script if it covers the project's real checks; otherwise compose one named by local convention (`verify`, `check`, or equivalent) from existing scripts. Do not introduce a new package manager, lockfile, linter, formatter, or test framework just to make CI exist—if the repo has no runnable checks yet, ask which checks to add.
+- **Exact CI mirror:** Configure CI to install dependencies from the repo's lockfile on the repo's supported runtime versions (matching the default branch) and invoke that single verification command rather than a separate duplicated checklist. Do not drop existing CI job coverage without stating what replaces it.
+- **Document the command:** Record the verification command in the repo's contributor or agent docs, noting any checks intentionally excluded and why.
+- **Done criteria:** The local verification command runs cleanly and workflow syntax is validated where possible; report pre-existing failures or environment blockers rather than weakening checks to get green.
