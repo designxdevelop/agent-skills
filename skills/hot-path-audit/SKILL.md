@@ -55,9 +55,7 @@ scope; use [data-oriented-design](../data-oriented-design/SKILL.md).
   have uncommitted work or a feature branch checked out. Create a worktree from the
   default branch, for example
   `git worktree add ../.perf-worktrees/<repo> -b perf/hot-path-audit origin/HEAD`.
-- When auditing many repositories, give each subagent the checks and traps above.
-  Have each finding return `file:line`, the check number, why the code is hot, the
-  proposed diff, and its risk.
+- When auditing many repositories, share the checks and traps above with each subagent and ask for `file:line`, why the code is hot, and the proposed fix or risk.
 - When asked to apply fixes (not report-only), make only high-confidence,
   behavior-preserving changes, run the repository's typecheck and tests, and leave
   commits, pushes, and pull requests to the user.

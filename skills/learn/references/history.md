@@ -20,7 +20,7 @@ When no export or API is available, locate storage through the installed version
 
 ## Skill and configuration targets
 
-Inspect project `.agents/skills` and `.opencode/skills`, the shared `~/.agents/skills` hub, Codex's configured skill directories, OpenCode's configured skill roots, and Claude Code, Cursor, or Antigravity (`~/.gemini/config/skills`) skill directories when present. Resolve symlinks before choosing edit destinations. A portable `learn/SKILL.md` can be invoked as `$learn` in Codex and selected as a skill in OpenCode. For a literal `/learn` command on versions that require a separate custom command, configure a thin command that loads the installed learn skill using that version's documented command mechanism; keep the workflow in SKILL.md.
+Inspect project `.agents/skills` and `.opencode/skills`, the shared `~/.agents/skills` hub, Codex's configured skill directories, OpenCode's configured skill roots, and Claude Code or other installed harness skill directories when present. Resolve symlinks before choosing edit destinations. A portable `learn/SKILL.md` can be invoked as `$learn` in Codex and selected as a skill in OpenCode. For a literal `/learn` command on versions that require a separate custom command, configure a thin command that loads the installed learn skill using that version's documented command mechanism; keep the workflow in SKILL.md.
 
 Official references, for resolving installed-version details:
 

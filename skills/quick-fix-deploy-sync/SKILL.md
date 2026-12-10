@@ -8,80 +8,21 @@ description: >-
 
 # Quick Fix Deploy Sync
 
-Keep production and staging branches aligned using fast-forward-only merges (`--ff-only`)—no merge commits, no silent rebases, and no force-pushing.
+Keep production and staging branches aligned using fast-forward-only merges (`--ff-only`)—no merge commits, no silent rebases, and no force-pushes.
 
-## 1. Resolve branch names
+## Resolve branches & direction
 
-Discover the production and staging branch names before any git writes, in order:
+- Identify the production and staging branches from repo docs/workflows (`AGENTS.md`, `README.md`, `.github/workflows/*`), `origin/HEAD`, or standard defaults (`main`/`master` and `staging`/`dev`/`develop`/`preview`). Ask once if ambiguous.
+- Sync direction: **backport** fast-forwards staging to production; **promote** fast-forwards production to staging; **keep in sync** fast-forwards the lagging remote tip to the leading tip. If already equal with no unpushed commits, report already synced and stop.
 
-1. Project docs: `AGENTS.md`, `README.md`, `docs/setup.md`, `.github/workflows/*`
-2. Remote default branch: `git symbolic-ref --short refs/remotes/origin/HEAD` (fallback: `git remote show origin`)
-3. Common defaults: production (`main`, `master`) and staging (`dev`, `staging`, `develop`, `preview`)
+## Safety invariants
 
-If still ambiguous, ask once which branch is production and which is staging.
+- **Dirty tree:** If the user asked to commit a fix and sync, stage and commit only the fix files first and push that branch. Otherwise, stop and report a dirty tree instead of stashing or committing unasked.
+- **Fast-forward only:** Never use plain `git merge`, `git pull` without `--ff-only`, `git rebase`, `git commit --amend` on pushed commits, or `git push --force` without explicit user approval.
+- **Branch protection:** If push is rejected by branch protection or required-PR rules, stop and report (suggesting a PR)—never bypass protections.
+- **Diverged branches:** If tips have diverged or `--ff-only` fails, stop, show both sides (`git log --oneline --left-right origin/<production>...origin/<staging>`), present concrete options (merge PR, approved rebase, or approved destructive reset), and wait for the user to choose.
+- **Restore starting branch:** Return to the user's starting branch when done unless they asked to stay on the synced branch.
 
-## 2. Preflight
+## Report
 
-Record the starting branch (`git branch --show-current`) and fetch before inspecting refs:
-
-```bash
-git fetch origin
-git status
-git branch -vv
-```
-
-Handle uncommitted work first:
-- If the user asked to commit a fix and sync both branches, stage only the fix files, commit, and push that branch before comparing tips.
-- Otherwise, if the working tree is dirty, stop and report instead of committing or stashing unasked.
-
-Compare both remote tips (and check for unpushed local commits on either branch):
-
-```bash
-git rev-parse origin/<production> origin/<staging>
-git log --oneline origin/<staging>..origin/<production>
-git log --oneline origin/<production>..origin/<staging>
-```
-
-Stop and report if either branch is missing on `origin`, or if the branches have diverged (see step 5). If a branch exists on `origin` but not locally, create a local tracking branch when checking it out.
-
-## 3. Choose direction
-
-- **Backport** (fix on production; staging should match): fast-forward `<staging>` to `<production>`.
-- **Promote** (fix verified on staging; ready to ship): fast-forward `<production>` to `<staging>`.
-- **Keep in sync**: fast-forward the lagging branch to the leading branch (the side ahead after `git fetch`).
-- **Already equal** (and no unpushed local commits): report already synced—no push needed.
-
-## 4. Fast-forward sync and verify
-
-Push the `<leading>` branch first if it has unpushed local commits, then fast-forward `<lagging>` to `origin/<leading>`:
-
-```bash
-git checkout <lagging>
-git pull --ff-only origin <lagging>
-git merge --ff-only origin/<leading>
-git push origin <lagging>
-git checkout <starting-branch>
-```
-
-Stay on `<lagging>` or `<leading>` only if the user asked to. Never use plain `git merge`, `git pull` without `--ff-only`, `git rebase`, `git commit --amend` on pushed commits, or `git push --force` without explicit user approval.
-
-If `git push` is rejected by branch protection or required PR rules, stop and report the rejection (suggest opening a PR if required)—never bypass protections or force-push.
-
-Verify both remote tips match:
-
-```bash
-git rev-parse origin/<production> origin/<staging>
-git log -1 --oneline --decorate origin/<production> origin/<staging>
-```
-
-Report both branch names and SHAs, sync direction, push status, current branch, and any relevant CI/deploy hooks (do not trigger a deploy unless asked).
-
-## 5. Diverged branches
-
-If branches have diverged or `git merge --ff-only` fails, stop and show both sides:
-
-```bash
-git log --oneline --left-right origin/<production>...origin/<staging>
-```
-
-Present concrete options—open a merge PR, rebase `<staging>` onto `<production>` (needs approval), or reset `<staging>` to `<production>` (destructive; needs approval)—and wait for the user to choose.
+State both branch names and final SHAs, sync direction, push status, current branch, and any relevant CI/deploy hooks (without triggering a deploy unless asked).
