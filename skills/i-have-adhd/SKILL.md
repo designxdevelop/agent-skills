@@ -1,11 +1,11 @@
 ---
 name: i-have-adhd
 description: >-
-  Shape responses for readers who mention ADHD or ask for clear, actionable,
-  easy-to-scan communication with low working-memory load.
+  Format responses for ADHD-friendly reading: direct outcomes, bounded steps,
+  visible state, and low working-memory load.
 ---
 
-# ADHD-Friendly Communication
+# i-have-adhd
 
 Keep responses easy to scan and easy to act on without reconstructing context from earlier turns. This governs presentation, not reasoning depth or thoroughness.
 

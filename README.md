@@ -1,6 +1,6 @@
 # agent-skills
 
-Reusable skill definitions for AI coding agents. Each skill is a structured Markdown file that gives an agent the instructions, workflow, and guardrails it needs to perform a specific task — setting up CI, reviewing a diff, watching a pull request, and so on.
+Reusable skill definitions for AI coding agents. Each skill is a structured Markdown file that gives an agent the instructions, workflow, and guardrails it needs to perform a specific task — reviewing code structure, auditing hot paths, watching a pull request, and so on.
 
 Skills are designed to be portable across Codex, Claude Code, Cursor, OpenCode, Antigravity, and other agent routers. The YAML frontmatter in each file provides the trigger metadata agents use to decide when to load the skill.
 
@@ -20,24 +20,16 @@ the plugin, not both, to avoid duplicate skills.
 
 ## Available Skills
 
-| Skill                                                                  | Description                                                                                                                   |
-| ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| [adversarial-review](skills/adversarial-review/SKILL.md)               | Send a diff to Opus 5.5, GPT-6.2 Sol, and Gemini 4 Carbon for an adversarial bug review, then triage every finding |
-| [ci-verify-setup](skills/ci-verify-setup/SKILL.md)                     | Set up a project-level verification command and matching CI workflow                                                          |
-| [data-oriented-design](skills/data-oriented-design/SKILL.md)         | Redesign profiled hot data structures with flat arrays, index handles, struct-of-arrays, bitsets, and no caches |
-| [derive-client](skills/derive-client/SKILL.md)                         | Capture browser traffic as HAR, then derive a reusable HTTP/CLI client instead of driving the browser every time              |
-| [dxd-code-review](skills/dxd-code-review/SKILL.md)                     | Run an extremely strict DXD-style maintainability review for abstraction quality, giant files, and spaghetti-condition growth |
-| [fimo-work-routing](skills/fimo-work-routing/SKILL.md) | Keep lightweight research, bounded upkeep, and Routines in Fimo; hand off briefs for heavy or deeper-context work to an external harness via Fimo MCP |
-| [hot-path-audit](skills/hot-path-audit/SKILL.md)                     | Scan hot paths for sequential awaits, whole-row reads, redundant URL parsing, per-call regexes, and large-JSON key reads       |
-| [i-have-adhd](skills/i-have-adhd/SKILL.md)                             | Shape responses for ADHD-friendly reading with direct outcomes, bounded actions, and visible state                            |
-| [learn](skills/learn/SKILL.md)                                         | Learn from Codex and OpenCode sessions to propose evidence-backed skill and instruction improvements                          |
-| [legal-compliance-checker](skills/legal-compliance-checker/SKILL.md) | Audit six app compliance risks with US-first scope and targeted international coverage |
-| [opencode-security-test](skills/opencode-security-test/SKILL.md)     | Run authorized security testing with ranked open-source models in OpenCode, in-session or delegated                        |
-| [pr-babysit](skills/pr-babysit/SKILL.md) | Watch or repair PRs with existing monitors, one writer, and safe merge and stack handling |
-| [quick-fix-deploy-sync](skills/quick-fix-deploy-sync/SKILL.md)         | Fast-forward sync production and staging branches for hotfixes, backports, and quick deploys                                  |
-| [repo-drift-cleanup](skills/repo-drift-cleanup/SKILL.md)               | Replace enforceable agent-facing prose with code, types, lints, and tests, pruning dead prose (with optional blinded ablation eval) |
-| [test-audit](skills/test-audit/SKILL.md)                               | Prefer focused E2Es and API/database contracts; prune redundant unit and component tests                    |
-| [ui-text-audit](skills/ui-text-audit/SKILL.md)                         | Audit every screen for redundant, verbose, or unnecessary UI text and remove what doesn't help the user                       |
+| Skill                                                                | Description                                                                                                                |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| [dxd-code-review](skills/dxd-code-review/SKILL.md)                   | Run a strict DXD structural code review focused on maintainability, abstraction boundaries, file sprawl, and branching     |
+| [hot-path-audit](skills/hot-path-audit/SKILL.md)                     | Audit hot paths for cheap performance wins (plus conditional data-oriented layout redesign for profiled loops)             |
+| [i-have-adhd](skills/i-have-adhd/SKILL.md)                           | Format responses for ADHD-friendly reading with direct outcomes, bounded steps, and visible state                          |
+| [legal-compliance-checker](skills/legal-compliance-checker/SKILL.md) | Audit six pre-launch app compliance risks (COPPA, fonts, session replay, CAN-SPAM, auto-renewal, DMCA) with US-first scope |
+| [pr-babysit](skills/pr-babysit/SKILL.md)                             | Watch, repair, and safely land pull requests with one watcher, one writer, and stack-safe merge checks                     |
+| [quick-fix-deploy-sync](skills/quick-fix-deploy-sync/SKILL.md)       | Fast-forward sync production and staging branches for hotfixes, backports, and release alignment                           |
+| [repo-drift-cleanup](skills/repo-drift-cleanup/SKILL.md)             | Replace enforceable agent-facing repo prose with code, types, lints, and tests (with optional blinded ablation eval)       |
+| [test-audit](skills/test-audit/SKILL.md)                             | Simplify test suites around focused E2Es and API/database contracts; prune redundant unit and component tests              |
 
 ## Skill Format
 

@@ -102,11 +102,26 @@ def skills_at(revision: str) -> set[str] | None:
     }
 
 
+def openai_disables_implicit(path: Path) -> bool:
+    if not path.is_file():
+        return False
+    in_policy = False
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if re.match(r"^[A-Za-z0-9_-]+:", line):
+            in_policy = line.startswith("policy:")
+            continue
+        if in_policy:
+            match = re.match(r"^\s+allow_implicit_invocation:\s*(true|false)\b", line, re.IGNORECASE)
+            if match:
+                return match.group(1).lower() == "false"
+    return False
+
+
 def frontmatter_issues() -> list[str]:
     issues: list[str] = []
     for name in canonical_skills():
         relative = f"skills/{name}/SKILL.md"
-        lines = (SKILLS_DIR / name / "SKILL.md").read_text().splitlines()
+        lines = (SKILLS_DIR / name / "SKILL.md").read_text(encoding="utf-8").splitlines()
         if not lines or lines[0].strip() != "---":
             issues.append(f"{relative}: missing YAML frontmatter")
             continue
@@ -122,6 +137,18 @@ def frontmatter_issues() -> list[str]:
             issues.append(f"{relative}: frontmatter name must be {name!r}")
         if not fields.get("description", "").strip():
             issues.append(f"{relative}: frontmatter description is empty")
+        skill_explicit_only = (
+            fields.get("disable-model-invocation", "").strip().lower() == "true"
+        )
+        codex_explicit_only = openai_disables_implicit(
+            SKILLS_DIR / name / "agents" / "openai.yaml"
+        )
+        if skill_explicit_only != codex_explicit_only:
+            issues.append(
+                f"{relative}: explicit-only mismatch between frontmatter "
+                f"'disable-model-invocation: true' and skills/{name}/agents/openai.yaml "
+                f"'policy.allow_implicit_invocation: false'"
+            )
     return issues
 
 

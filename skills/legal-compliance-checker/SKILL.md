@@ -1,80 +1,35 @@
 ---
 name: legal-compliance-checker
 description: >-
-  Audit an app's legal and compliance implementation before launch or after
-  changes to signup, tracking, email, billing, or user uploads. Covers six
-  common risks—COPPA children's privacy, third-party fonts, session replay/CIPA,
-  CAN-SPAM marketing email, subscription auto-renewal/ROSCA, and DMCA safe
-  harbor—with US-first jurisdiction scoping and targeted international coverage.
+  Audit app legal compliance before launch across six risks (COPPA, third-party
+  fonts, session replay/CIPA, CAN-SPAM, auto-renewal/ROSCA, DMCA). Use only
+  when asked for a legal or compliance audit.
 ---
 
 # Legal Compliance Checker
 
-Produce an evidence-backed engineering audit of six risks: children's privacy,
-third-party fonts, session replay, marketing email, subscription renewals, and
-copyright safe harbor for user uploads. These are a focused launch checklist,
-not a complete legal certification. Explain concrete gaps and remediation;
-reserve disputed legal interpretations and business decisions for counsel.
+Run an evidence-backed engineering audit of six common launch risks: children's privacy, third-party fonts, session replay, marketing email, subscription auto-renewal, and copyright safe harbor for user uploads. This is a focused checklist, not legal certification—reserve disputed legal interpretations and business decisions for counsel.
 
 ## Scope jurisdictions first
 
-Most apps reviewed with this skill serve the United States only. Default to a
-**provisional US-only scope**, including applicable state laws; do not default
-to California-only or silently apply every international regime.
+Default provisionally to **US-only scope** (including applicable state laws—never default to California-only or assume global GDPR). Inspect product docs, storefronts, checkout countries, marketing, operator establishments, and data flows; separate verified market evidence from assumptions, and ask for missing business facts without stalling inspection.
 
-Inspect product documentation, storefront availability, checkout countries,
-marketing, existing customers, operator establishments, and data flows. Record
-known markets and evidence separately from assumptions. Ask for missing market
-or business facts when they affect a finding; continue independent inspection.
-An English interface, US incorporation, USD prices, or a US-only statement does
-not prove geographic restriction. Public accessibility alone does not establish
-GDPR applicability either.
+English copy, US incorporation, USD pricing, or a US-only disclaimer does not prove geographic restriction, and mere public accessibility does not establish GDPR scope. Read [references/international.md](references/international.md) when non-US establishment, targeting, users, or monitoring appear (noting a US-only app may still send data to overseas processors).
 
-For global apps, identify actual countries or regions rather than treating
-“global” as one legal regime. Read [international scope](references/international.md)
-when non-US establishment, targeting, users, or monitoring suggests additional
-obligations. A US-only product may still send data to overseas processors.
+## Inspect against live law
 
-## Inspect and assess
+Read [references/six-checks.md](references/six-checks.md) and trace relevant frontend, backend, SDK initialization, deployed config, vendor settings, templates, and user flows. Never send real marketing mail, charge customers, or upload sensitive production data to test a flow.
 
-Read [the six checks](references/six-checks.md). Trace relevant frontend,
-backend, SDK initialization, deployed configuration, vendor settings, templates,
-and user flows. Search with available repository tools; use runtime/browser or
-device inspection when needed and authorized. Do not send real marketing mail,
-charge customers, or upload sensitive production data to test a flow.
+Verify current primary sources for the audit date and jurisdiction (effective dates, amendments, vacated rules, thresholds, exemptions, and court decisions)—the linked sources are starting points, not frozen law. Record uncertainty whenever research or runtime verification is unavailable.
 
-Before asserting a legal requirement, verify current primary sources for the
-audit date and applicable jurisdiction. Check effective dates, amendments,
-thresholds, exemptions, and relevant court decisions. Distinguish statutes,
-regulator guidance, contractual vendor/platform rules, and engineering choices.
-The linked sources are starting points, not frozen legal advice. If research or
-runtime access is unavailable, identify the resulting uncertainty.
+- Never treat absent evidence as a confirmed violation, or a policy page as proof that runtime behavior matches it.
+- Never quote copied penalty figures, per-session multipliers, invented dollar estimates, or compliance scores.
+- Prioritize by exposure, data sensitivity, and reachable behavior.
 
-For each of the six checks, record:
+## Remediation boundaries
 
-- Applicability: applies, does not apply with reason, or unresolved with missing facts.
-- Result: verified control, confirmed gap, potential risk, or not verified.
-- Evidence: file and line, observed flow, network request, configuration, or external record.
-- Action: smallest useful fix, verification method, and any owner or counsel dependency.
+Audit requests authorize inspection and recommendations; implement fixes only when requested. Never invent a postal address, legal entity, age policy, consent wording, retention period, or registered agent, and never submit filings, pay fees, publish, or mutate production vendor settings without explicit authorization. Verify actual runtime, network, or data behavior for every fix—changed copy alone does not verify compliance.
 
-Do not label absent evidence a confirmed violation or treat a present policy
-page as proof that behavior matches it. Avoid copied penalty figures or
-per-user/session multipliers; amounts and liability depend on current law and
-facts. Prioritize by exposure, data sensitivity, and reachable behavior, without
-inventing dollar estimates or a compliance score.
+## Output
 
-## Remediation and verification
-
-An audit request authorizes inspection and recommendations. Implement fixes
-when the user requests them, using existing project conventions. Do not invent
-a postal address, legal entity, age policy, consent wording, retention period,
-or registered agent. Prepare concrete proposed changes and identify business
-facts needed to finish them. External filings, payments, publication, and
-production vendor changes require authorization for those actions.
-
-Verify the actual runtime, network, or data behavior that addresses each finding;
-a changed string or policy page alone does not verify compliance.
-
-## Deliver the audit
-
-Lead with consequential findings and the market scope. Summarize the checks in scope in a table with check, applicability, result, evidence, and next action (all six rows for a full audit, or only the requested checks for a scoped audit). Follow with prioritized fixes, completed changes and verification, and unresolved facts requiring an owner or counsel. Keep verified facts distinct from assumptions. Flag other material risks encountered (for example state privacy rights, accessibility, health/financial data, or misleading claims) as outside this checklist rather than declaring the whole app compliant.
+Lead with consequential findings and market scope, then summarize checked risks in a table (`Check | Applicability | Result | Evidence | Next action`). Separate verified facts from assumptions and counsel/owner dependencies, and flag out-of-scope risks encountered (accessibility, state privacy rights, health/financial data) rather than declaring the app compliant.

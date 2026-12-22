@@ -1,3 +1,0 @@
-interface:
-  display_name: "Data-Oriented Design"
-  short_description: "Redesign hot data structures around memory access"

@@ -1,6 +1,0 @@
-interface:
-  display_name: "OpenCode Security Test"
-  short_description: "Run authorized security testing with open-weight models via OpenCode"
-  default_prompt: "Use $opencode-security-test to run this authorized security test and report evidence and fixes."
-policy:
-  allow_implicit_invocation: false

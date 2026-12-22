@@ -1,7 +1,7 @@
 {
   "name": "dxd-skills",
-  "version": "0.17.0",
-  "description": "Reusable skills for coding agents across software engineering, interface design, writing, research, and project workflows.",
+  "version": "0.18.0",
+  "description": "Focused skills for frontier coding agents across code review, pull requests, performance, testing, compliance, repo hygiene, and release sync.",
   "author": {
     "name": "Design X Develop LLC",
     "email": "austin@designxdevelop.com",
@@ -14,36 +14,28 @@
     "dxd",
     "agent-skills",
     "code-review",
-    "ci",
-    "writing",
-    "ui-text",
-    "design",
-    "api-client",
+    "pull-requests",
+    "performance",
+    "testing",
+    "compliance",
     "deploy"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "DXD Skills",
-    "shortDescription": "Skills for code, design & copy",
-    "longDescription": "DXD Skills is a collection of reusable workflows for developers, designers, and teams working with coding agents. Its main purpose is to improve software development and the UX copy, compliance, and project workflows that support it.\n\nEngineering skills review code structure, run cross-lab adversarial bug reviews, babysit pull requests, audit hot-path performance and data-oriented layouts, set up CI verification, simplify test suites, run authorized security tests via OpenCode, derive HTTP clients or CLIs from browser traffic, and sync deployment branches.\n\nProduct and site skills trim unnecessary UI text, audit six common legal compliance risks, and route Fimo site work.\n\nAgent workflow skills replace enforceable repo prose with code/lints/tests (with optional blinded ablation evals), learn from recent agent sessions to improve reusable skills, and adapt communication for readers with ADHD.\n\nThe plugin provides skill instructions and supporting files. Workflows use your agent's workspace and enabled tools; the package does not include a hosted service or MCP server.",
+    "shortDescription": "Code review, PRs & audits",
+    "longDescription": "DXD Skills is a lean collection of high-signal workflows tuned for frontier coding agents.\n\nEngineering skills enforce strict structural code review, watch/repair/land pull requests safely, audit hot-path performance and profiled data layouts, simplify test suites around focused E2Es and contracts, fast-forward sync deployment branches, and replace enforceable repo agent prose with executable checks (with optional blinded ablation evals).\n\nAdditional skills audit six pre-launch legal compliance risks (COPPA, third-party fonts, session replay/CIPA, CAN-SPAM, auto-renewal/ROSCA, and DMCA safe harbor) with US-first scoping and format responses for ADHD-friendly reading.\n\nThe plugin provides skill instructions and supporting references only; it does not include a hosted service or MCP server.",
     "developerName": "Design X Develop LLC",
     "category": "Developer Tools",
     "capabilities": [
-      "Review code structure",
-      "Run cross-lab adversarial bug reviews",
-      "Watch, repair, and land pull requests",
-      "Audit hot-path performance and data layouts",
-      "Set up CI verification",
-      "Simplify test suites",
-      "Run authorized security tests via OpenCode",
-      "Derive HTTP clients and CLIs",
-      "Sync deployment branches",
-      "Audit six app legal compliance risks",
-      "Improve UI text",
-      "Route Fimo site work",
-      "Audit and prune repo agent prose",
-      "Improve skills from agent sessions",
-      "Adapt communication for ADHD"
+      "Review code structure with a strict approval bar",
+      "Watch, repair, and safely land pull requests",
+      "Audit hot-path performance and profiled data layouts",
+      "Sync production and staging branches fast-forward only",
+      "Simplify test suites around focused E2Es and contracts",
+      "Audit six pre-launch app legal compliance risks",
+      "Replace enforceable repo agent prose with lints and tests",
+      "Format responses for ADHD-friendly reading"
     ],
     "websiteURL": "https://designxdevelop.com",
     "privacyPolicyURL": "https://designxdevelop.com/agent-skills/privacy",
@@ -53,8 +45,8 @@
     "composerIcon": "./assets/dxd-composer-icon.svg",
     "defaultPrompt": [
       "Run a DXD code review on this branch.",
-      "Run an adversarial cross-lab bug review on this diff.",
-      "Watch this pull request until it is merge-ready."
+      "Watch this pull request until it is merge-ready.",
+      "Audit this codebase's hot paths for quick performance wins."
     ]
   }
 }

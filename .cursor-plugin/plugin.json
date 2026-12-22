@@ -1,8 +1,8 @@
 {
   "name": "dxd-skills",
   "displayName": "DXD Skills",
-  "description": "Reusable skills for coding agents across software engineering, interface design, writing, research, and project workflows.",
-  "version": "0.17.0",
+  "description": "Focused skills for frontier coding agents across code review, pull requests, performance, testing, compliance, repo hygiene, and release sync.",
+  "version": "0.18.0",
   "author": {
     "name": "Design X Develop LLC",
     "email": "austin@designxdevelop.com"
@@ -14,11 +14,10 @@
     "dxd",
     "agent-skills",
     "code-review",
-    "ci",
-    "writing",
-    "ui-text",
-    "design",
-    "api-client",
+    "pull-requests",
+    "performance",
+    "testing",
+    "compliance",
     "deploy"
   ],
   "homepage": "https://github.com/designxdevelop/agent-skills",
