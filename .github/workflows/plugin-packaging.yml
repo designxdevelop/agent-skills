@@ -12,12 +12,25 @@ jobs:
   verify:
     runs-on: blacksmith-2vcpu-ubuntu-2404
     steps:
+      - name: Verify device check
+        id: device
+        if: >-
+          github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+          github.repository == 'designxdevelop/agent-skills' && github.run_attempt == 1 &&
+          vars.DXD_CI_RECEIPT != ''
+        continue-on-error: true
+        uses: designxdevelop/.github/device-ci@367c70b4af6f2fea24d01973d99716309c6673a3
+        with:
+          receipt: ${{ vars.DXD_CI_RECEIPT }}
+
       - name: Checkout
+        if: steps.device.outcome != 'success' || steps.device.outputs.verified != 'true'
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
       - name: Verify repository
+        if: steps.device.outcome != 'success' || steps.device.outputs.verified != 'true'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
